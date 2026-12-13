@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="fr">
 <head>
@@ -2181,6 +2182,41 @@ p[data-i18n="label"]{
   .mcard{width:min(44%,320px)}
   .cine-b{max-width:640px}
 }
+
+.promo-wrap{display:flex;flex-direction:column;gap:12px}
+.promo{position:relative;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;animation:promoTw 2.4s ease-in-out infinite}
+.promo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(200,240,74,.3) 50%,transparent 65%);transform:translateX(-120%)}
+.promo:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.promo h3{font-family:var(--mono);font-size:22px;letter-spacing:.22em}
+.promo .cp{flex:none;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;color:#fff;white-space:nowrap;font-size:10px;animation:blink 2.4s ease-in-out infinite;transition:background .3s,color .3s}
+.promo-wrap.done .promo{animation:none;border-color:var(--lime)}
+.promo-wrap.done .promo::after{animation:promoSweep .9s ease-out}
+.promo-wrap.done .cp{animation:none;background:var(--lime);border-color:var(--lime);color:#000}
+.promo-win{display:flex;align-items:center;gap:16px;max-height:0;opacity:0;overflow:hidden;padding:0 6px;transition:max-height .55s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.promo-wrap.done .promo-win{max-height:140px;opacity:1}
+.promo-win .chk{flex:none;width:44px;height:44px}
+.promo-win .chk circle{fill:none;stroke:var(--lime);stroke-width:2;stroke-dasharray:126;stroke-dashoffset:126}
+.promo-win .chk path{fill:none;stroke:var(--lime);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30}
+.promo-wrap.done .chk circle{animation:promoDraw .6s .1s ease-out forwards}
+.promo-wrap.done .chk path{animation:promoDraw .4s .55s ease-out forwards}
+.promo-win .amt{display:block;color:var(--lime);font-size:32px;font-weight:900;font-stretch:125%;letter-spacing:-.03em;line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums}
+.promo-win .win-t{display:block;margin-top:4px;font-size:16px;font-weight:700}
+.promo-win small{display:block;margin-top:3px;color:var(--muted);font-size:13px}
+.promo-wrap.done .win-t{animation:promoUp .5s .6s both}
+.promo-wrap.done small{animation:promoUp .5s .75s both}
+@keyframes promoTw{50%{border-color:rgba(200,240,74,.5)}}
+@keyframes promoSweep{to{transform:translateX(120%)}}
+@keyframes promoDraw{to{stroke-dashoffset:0}}
+@keyframes promoUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.promo,.promo .cp{animation:none}.promo-wrap.done .promo::after,.promo-wrap.done .win-t,.promo-wrap.done small{animation:none}.promo-wrap.done .chk circle,.promo-wrap.done .chk path{animation:none;stroke-dashoffset:0}.promo-win{transition:none}}
+
+[data-i18n="pnew"]{font-variant-numeric:tabular-nums}
+.px-c{position:relative;display:inline-block;clip-path:inset(0)}
+.px-r{visibility:hidden}
+.px-t{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.px-i{display:block;text-align:center;white-space:nowrap}
+.px-c.px-h{clip-path:inset(0 0 0 -2em)}
+.px-c.px-h .px-t{left:auto;right:0}
 </style>
 </head>
 <body>
@@ -2279,8 +2315,17 @@ p[data-i18n="label"]{
   </section>
 
   <section class="section rv" style="--i:0" aria-labelledby="s-prog">
-    <p class="mono" id="s-prog" data-i18n="s_prog">Programme</p>
-    <div class="row soon glow"><div><h3 data-i18n="prog_t">Coaching 1v1</h3><p data-i18n="prog_d">Pour l’instant, un seul pack : le Pack Massif.</p></div><span class="pill mono" data-i18n="soon">Bientôt</span></div>
+    <p class="mono" id="s-prog" data-i18n="promo_s">Code promo</p>
+    <div class="promo-wrap" id="promo-wrap">
+      <div class="row promo" id="promo" role="button" tabindex="0">
+        <div><h3 id="promo-code">APEX911</h3><p data-i18n="promo_t">Touche pour copier le code</p></div>
+        <span class="cp mono" id="promo-c" data-i18n="promo_c">Copier</span>
+      </div>
+      <div class="promo-win" id="promo-win" aria-live="polite">
+        <svg class="chk" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="M13 23l7 7 12-13"/></svg>
+        <span><b class="amt" id="promo-amt">−5 €</b><span class="win-t" data-i18n="promo_ok">Tu as une réduction de 5 €</span><small data-i18n="promo_h">Colle le code au moment du paiement.</small></span>
+      </div>
+    </div>
   </section>
 
   <section class="ms rv" style="--i:0" id="free" aria-labelledby="free-t">
@@ -2324,7 +2369,7 @@ p[data-i18n="label"]{
         <a class="cta" id="hero-cta" href="https://shop.beacons.ai/apex.strore/e412125c-36db-4052-8ebd-8ffcd33b4015" data-pay><span data-i18n="p_buy">Prendre le pack</span><span>·</span><span data-i18n="pnew">34,99 €</span></a>
         <a class="ghost" role="button" tabindex="0" data-go="inside" data-i18n="p_inside">Ce qu’il y a dedans</a>
       </div>
-      <p class="mono fine rv" style="--i:5" data-i18n="p_fine">Paiement unique · Accès à vie · Français & anglais</p>
+      <p class="mono fine rv" style="--i:5" data-i18n="p_fine">Paiement unique · Accès à vie · Français &amp; anglais</p>
     </div>
   </section>
 
@@ -2392,7 +2437,7 @@ p[data-i18n="label"]{
     <h2 class="rv" data-i18n="f_title" data-html>Prends <em>le</em> pack.</h2>
     <div class="pricing rv"><b data-i18n="pnew">34,99 €</b></div>
     <a class="cta rv" id="end-cta" href="https://shop.beacons.ai/apex.strore/e412125c-36db-4052-8ebd-8ffcd33b4015" data-pay><span data-i18n="trial">Prendre le pack</span></a>
-    <p class="mono price-note" data-i18n="pricenote2">Paiement unique · Accès à vie · Français & anglais</p>
+    <p class="mono price-note" data-i18n="pricenote2">Paiement unique · Accès à vie · Français &amp; anglais</p>
   </div></section>
 </main>
 
@@ -2496,9 +2541,12 @@ p[data-i18n="label"]{
       pricenote: "Paiement unique · Accès à vie",
       pricenote2: "Paiement unique · Accès à vie · Français & anglais",
       cta: "Y accéder",
-      s_prog: "Programme",
-      prog_t: "Coaching 1v1",
-      prog_d: "Pour l’instant, un seul pack : le Pack Massif.",
+      promo_s: "Code promo",
+      promo_t: "Touche pour copier le code",
+      promo_c: "Copier",
+      promo_d: "Copié ✓",
+      promo_ok: "Tu as une réduction de 5 €",
+      promo_h: "Colle le code au moment du paiement.",
       soon: "Bientôt",
       trust: "Fais confiance au processus",
       fol: "abonnés",
@@ -2608,9 +2656,12 @@ p[data-i18n="label"]{
       pricenote: "One-time payment · Lifetime access",
       pricenote2: "One-time payment · Lifetime access · English & French",
       cta: "Get access",
-      s_prog: "Program",
-      prog_t: "1v1 coaching",
-      prog_d: "For now, one pack only: the Mass Pack.",
+      promo_s: "Promo code",
+      promo_t: "Tap to copy the code",
+      promo_c: "Copy",
+      promo_d: "Copied ✓",
+      promo_ok: "You get €5 off",
+      promo_h: "Paste the code at checkout.",
       soon: "Soon",
       trust: "Trust the process",
       fol: "followers",
@@ -2802,8 +2853,9 @@ p[data-i18n="label"]{
     watched = v === "prog" ? $("hero-cta") : $("main-cta");
     if (v === "home") topH = top3d.offsetHeight;
     updateDock();
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     update();
+    pxArm(v);
     $$(".sw").forEach(function (e) { e.scrollLeft = 0; });
     if (section) {
       setTimeout(function () {
@@ -3220,6 +3272,58 @@ p[data-i18n="label"]{
     });
   }
 
+  /* ───────────── Code promo : copier le code, animation de réduction ───────────── */
+  (function () {
+    var wrap = $("promo-wrap"), btn = $("promo"), label = $("promo-c"), amt = $("promo-amt");
+    var code = $("promo-code").textContent.trim(), SAVE = 5, raf = 0, shown = false;
+
+    function fmt(n) { return lang === "fr" ? "−" + n + " €" : "−€" + n; }
+    function count() {
+      cancelAnimationFrame(raf);
+      if (reduceMotion) { amt.textContent = fmt(SAVE); return; }
+      amt.textContent = fmt(0);
+      var t0 = 0;
+      raf = requestAnimationFrame(function step(t) {
+        if (!t0) t0 = t;
+        var p = clamp01((t - t0 - 250) / 650);
+        amt.textContent = fmt(Math.round(easeOut(p) * SAVE));
+        if (p < 1) raf = requestAnimationFrame(step);
+      });
+    }
+    function fallbackCopy() {
+      var t = document.createElement("textarea");
+      t.value = code; t.setAttribute("readonly", "");
+      t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(t);
+      t.select(); t.setSelectionRange(0, code.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { /* copie indisponible */ }
+      document.body.removeChild(t);
+      return ok;
+    }
+    function copied() {
+      shown = true;
+      wrap.classList.remove("done");
+      void wrap.offsetWidth; /* relance l'animation si on retouche */
+      wrap.classList.add("done");
+      label.setAttribute("data-i18n", "promo_d");
+      label.textContent = dict().promo_d;
+      count();
+    }
+    function copy() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(copied, function () { if (fallbackCopy()) copied(); });
+      } else if (fallbackCopy()) copied();
+    }
+    btn.addEventListener("click", copy);
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copy(); }
+    });
+    $$(".lang button[data-l]").forEach(function (b) {
+      b.addEventListener("click", function () { if (shown) amt.textContent = fmt(SAVE); });
+    });
+  })();
+
   /* ───────────── Paiement : écran de transition puis Beacons ───────────── */
   (function () {
     var box = $("chk"), busy = false, redirectTimer = 0;
@@ -3268,6 +3372,110 @@ p[data-i18n="label"]{
     document.addEventListener("visibilitychange", function () { if (!document.hidden) reset(); });
   })();
 
+  /* ───────────── Prix : les chiffres de 147 € défilent jusqu'au vrai prix (une fois par arrivée) ───────────── */
+  var PX_FROM = 147, PX_DUR = 2000, PX_STAG = 85, PX_EASE = "cubic-bezier(.22,.85,.2,1)";
+  /* le prix défile seulement sur l'accueil ; page « prog » (y compris tout en bas) : prix fixe à 34,99 € */
+  var pxItems = $$('[data-i18n="pnew"]').filter(function (el) {
+    if (el.closest("#dock")) return false;
+    var v = el.closest(".view");
+    return !(v && v.id === "v-prog");
+  }).map(function (el) {
+    var v = el.closest(".view");
+    return { el: el, view: v ? v.id.slice(2) : "", done: false, tm: 0, anims: [] };
+  });
+  function pxFmt(n) { return lang === "fr" ? n.toFixed(2).replace(".", ",") + " €" : "€" + n.toFixed(2); }
+  function pxRest(it) {
+    clearTimeout(it.tm);
+    it.anims.forEach(function (a) { a.cancel(); });
+    it.anims = [];
+    it.built = false;
+    it.el.textContent = dict().pnew;
+  }
+  /* chaque chiffre est une colonne qui descend en passant par tous les chiffres intermédiaires (transform seulement : fluide).
+     Le prix est posé à sa place finale dès l'arrivée : le chiffre des centaines dépasse à gauche puis s'efface, rien ne se décale. */
+  function pxBuild(it) {
+    var el = it.el;
+    if (!el.animate) { el.textContent = pxFmt(PX_FROM); return; }
+    var fromStr = pxFmt(PX_FROM), toStr = dict().pnew;
+    var fd = fromStr.replace(/\D/g, "").split(""), td = toStr.replace(/\D/g, "").split("");
+    while (td.length < fd.length) td.unshift("");
+    var nInt = fd.length - 2, toInt = Math.floor(parseFloat(toStr.replace(/[^\d,.]/g, "").replace(",", "."))), slot = 0, cols = [];
+    el.textContent = "";
+    Array.prototype.forEach.call(fromStr, function (ch) {
+      if (!/\d/.test(ch)) { el.appendChild(document.createTextNode(ch)); return; }
+      var seq = [], collapse = false, rulerTxt;
+      if (slot < nInt) {                          /* centaines, dizaines, unités : on passe par chaque valeur */
+        var k = nInt - 1 - slot, pw = Math.pow(10, k), top = Math.floor(toInt / pw);
+        var n = Math.floor(PX_FROM / pw) - top;
+        for (var j = 0; j <= n; j++) { var v = top + j; seq.push(k > 0 && v === 0 ? "" : String(v % 10)); }
+        collapse = k > 0 && top === 0;
+        rulerTxt = collapse ? ch : String(top % 10);
+      } else {                                    /* centimes : un cran, de 0 vers le chiffre final */
+        var a0 = +fd[slot], b0 = +td[slot], d = b0;
+        seq.push(String(d));
+        while (d !== a0) { d = (d + 1) % 10; seq.push(String(d)); }
+        rulerTxt = String(b0);
+      }
+      slot++;
+      var col = document.createElement("span"), ruler = document.createElement("span"), strip = document.createElement("span");
+      col.className = "px-c"; ruler.className = "px-r"; strip.className = "px-t";
+      ruler.textContent = rulerTxt;
+      seq.forEach(function (t) { var i = document.createElement("span"); i.className = "px-i"; i.textContent = t; strip.appendChild(i); });
+      col.appendChild(ruler); col.appendChild(strip);
+      el.appendChild(col);
+      cols.push({ col: col, strip: strip, n: seq.length, collapse: collapse });
+    });
+    var h = cols[0].col.offsetHeight;
+    var widths = cols.map(function (c) { return c.collapse ? c.col.offsetWidth : 0; });
+    cols.forEach(function (c, i) {
+      var items = c.strip.children;
+      for (var k = 0; k < items.length; k++) { items[k].style.height = h + "px"; items[k].style.lineHeight = h + "px"; }
+      c.strip.style.transform = "translateY(" + (-(c.n - 1) * h) + "px)";
+      if (c.collapse) {                           /* largeur nulle : le chiffre dépasse à gauche sans pousser le prix */
+        c.col.classList.add("px-h");
+        c.col.style.width = "0";
+        c.strip.style.width = widths[i] + "px";
+      }
+    });
+    it.cols = cols; it.h = h; it.built = true;
+  }
+  function pxRun(it) {
+    if (!it.el.animate) { pxRest(it); return; }
+    if (!it.built || !it.cols[0].col.isConnected) pxBuild(it);
+    var cols = it.cols, h = it.h;
+    cols.forEach(function (c, i) {
+      var o = { duration: PX_DUR, delay: i * PX_STAG, easing: PX_EASE, fill: "both" };
+      if (c.n > 1) it.anims.push(c.strip.animate([{ transform: "translateY(" + (-(c.n - 1) * h) + "px)" }, { transform: "translateY(0px)" }], o));
+      if (c.collapse) it.anims.push(c.strip.animate([{ opacity: 1 }, { opacity: 0 }], { duration: PX_DUR * .55, delay: i * PX_STAG, easing: "ease-out", fill: "both" }));
+    });
+    it.tm = setTimeout(function () { pxRest(it); }, PX_DUR + (cols.length - 1) * PX_STAG + 80);
+  }
+  /* démarre tout de suite quand le prix est vu ; si le rideau de chargement est là, attend qu'il se lève */
+  function pxPlay(it, waited) {
+    if (document.body.classList.contains("ldr-on")) { it.tm = setTimeout(function () { pxPlay(it, true); }, 60); return; }
+    it.tm = setTimeout(function () { pxRun(it); }, waited ? 260 : 120);
+  }
+  var pxIO = "IntersectionObserver" in window && !reduceMotion ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var it = pxItems.filter(function (x) { return x.el === en.target; })[0];
+      if (!it || it.done) return;
+      it.done = true;
+      pxIO.unobserve(en.target);
+      pxPlay(it, false);
+    });
+  }, { threshold: .3 }) : null;
+  /* à chaque arrivée sur une page : les prix de cette page se réarment, ceux des autres reprennent leur valeur */
+  function pxArm(v) {
+    if (!pxIO) return;
+    pxItems.forEach(function (it) {
+      pxIO.unobserve(it.el);
+      pxRest(it);
+      it.done = false;
+      if (it.view === v) { pxBuild(it); pxIO.observe(it.el); }
+    });
+  }
+
   /* ───────────── Hors-ligne : service worker (sw.js à placer à côté de index.html) ───────────── */
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !framed) {
     window.addEventListener("load", function () {
@@ -3293,3 +3501,5 @@ p[data-i18n="label"]{
 </script>
 </body>
 </html>
+
+</body></html>
