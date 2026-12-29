@@ -2697,7 +2697,7 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-
       dock_t: "Apex System",
       dock_s: "Pack Massif",
       p_eye: "Apex · Pack Massif",
-      p_title: "Construis ta <em>masse</em>.",
+      p_title: "<span class='t2'>Construis</span> <span class='t2 t2b'>ta <em>masse</em>.</span>",
       p_desc: "Tout ce qu’il faut pour prendre du muscle : l’organisation de tes séances et l’objectif qui te correspond, réunis dans un seul pack.",
       p_buy: "Prendre le pack",
       p_inside: "Ce qu’il y a dedans",
@@ -2813,7 +2813,7 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-
       dock_t: "Apex System",
       dock_s: "Mass Pack",
       p_eye: "Apex · Mass Pack",
-      p_title: "Build your <em>mass</em>.",
+      p_title: "<span class='t2'>Build your</span> <span class='t2 t2b'><em>mass</em>.</span>",
       p_desc: "Everything you need to gain muscle: how your sessions are organized and the goal that fits you, all in one pack.",
       p_buy: "Get the pack",
       p_inside: "What’s inside",
@@ -3841,6 +3841,12 @@ new MutationObserver(fit).observe(h,{childList:true,subtree:true});
 window.addEventListener("resize",fit);if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",fit);}fit();})();
 </script>
 <style id="fluide">
+/* Titre de la page 2 en deux temps */
+.t2{display:inline-block;animation:t2in .9s cubic-bezier(.22,1,.36,1) .15s both}
+.t2b{animation-delay:.6s}
+@media (max-width:700px){.t2{display:block;width:-webkit-fit-content;width:fit-content}}
+@keyframes t2in{from{opacity:0;transform:translate3d(0,.35em,0)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.t2{animation:none}}
 #avis{overflow-x:clip}
 /* Fluidité : calques GPU, sans changer le design */
 .ba-view{contain:layout paint;isolation:isolate}
