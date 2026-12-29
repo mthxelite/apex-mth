@@ -3841,6 +3841,11 @@ new MutationObserver(fit).observe(h,{childList:true,subtree:true});
 window.addEventListener("resize",fit);if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",fit);}fit();})();
 </script>
 <style id="fluide">
+/* Voile noir du haut : apparaît dès qu'on descend, sous le menu */
+html body::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 90px);z-index:19;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.85) 0,rgba(0,0,0,.72) calc(env(safe-area-inset-top,0px) + 8px),rgba(0,0,0,.42) calc(env(safe-area-inset-top,0px) + 34px),rgba(0,0,0,.14) calc(env(safe-area-inset-top,0px) + 62px),rgba(0,0,0,0) 100%);opacity:0;transition:opacity .5s ease}
+html.descendu body::before{opacity:1}
+/* pas de rebond élastique en haut et en bas de page */
+html,body{overscroll-behavior-y:none}
 /* Titre de la page 2 en deux temps */
 .t2{display:inline-block;animation:t2in .9s cubic-bezier(.22,1,.36,1) .15s both}
 .t2b{animation-delay:.6s}
@@ -3863,6 +3868,8 @@ window.addEventListener("resize",fit);if(document.fonts){document.fonts.ready.th
 (function(){
   /* images avant / après décodées à l'avance : pas d'à-coup à l'arrivée */
   window.addEventListener("load",function(){document.querySelectorAll(".ba-img").forEach(function(i){if(i.decode)i.decode().catch(function(){});});});
+  function voile(){document.documentElement.classList.toggle("descendu",window.scrollY>40);}
+  window.addEventListener("scroll",voile,{passive:true});voile();
   /* les animations hors écran sont mises en pause */
   if(!("IntersectionObserver" in window))return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("hors-ecran",!e.isIntersecting);});},{rootMargin:"200px 0px"});
